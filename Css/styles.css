@@ -1,0 +1,123 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #f5f5f5;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+.wrapper {
+flex: 1;
+display: flex;
+flex-direction: column;
+}
+
+header {
+background: #013220;
+color: white;
+padding: 15px;
+text-align: center;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+margin: 0 15px;
+font-weight: bold;
+}
+
+nav a:hover {
+text-decoration: underline;
+}
+
+main {
+flex: 1;
+width: 90%;
+margin: 20px auto;
+background: white;
+padding: 20px;
+min-height: 300px;
+}
+
+.hero img { 
+    /* Make the hero image scale to the full width of its container
+       while preserving the original aspect ratio. This keeps the
+       image responsive on different screen sizes. */
+    width: 60%;
+    height: auto;
+}
+
+/* Use flexbox for the gallery so items flow in rows and wrap to
+   the next line when there isn't enough horizontal space. */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Direct children of .gallery (the columns) should take up 50%
+   of the gallery width each, creating two equal columns. The
+   shorthand `flex: 0 0 50%` means: don't grow, don't shrink, base
+   size 50% (fixed half-width column). */
+.gallery > div {
+    flex: 0 0 50%;
+}
+
+/* Utility column class used for flexible column layout. Padding
+   creates inner spacing; aqua background here is for demo
+   visibility and can be removed in production. */
+.col {
+    flex: 1;
+    padding: 10px;
+    background-color: rgb(59, 97, 69);
+}
+
+/* Ensure gallery images fill their container, keep aspect ratio,
+   and get a small rounded-corner effect for nicer visuals. */
+.gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.about-photo{
+ width: 100%;
+    height: auto;
+
+}
+
+
+
+footer {
+background: #013b26;
+color: white;
+padding: 15px;
+text-align: center;
+}
+
+@media (max-width: 600px) {
+nav a {
+display: block;
+margin: 10px 0;
+}
+
+
+/* On small screens, stack the gallery columns vertically instead of side by side. */
+
+.gallery {
+    flex-direction: column;
+}
+
+
+
+.gallery img {
+    width: 100%;
+    height: auto;
+}
+
+}
